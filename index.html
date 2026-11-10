@@ -2123,5 +2123,22 @@ function pvCopy(btn, text) {
 })();
 </script>
 
+<!-- Rastreio de origem das vendas: copia a origem (utm) da visita para o sck dos links da Hotmart -->
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var clean = function (v) { return (v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
+    var partes = [clean(q.get("utm_source")) || "direto", clean(q.get("utm_campaign")), clean(q.get("utm_content"))];
+    var sck = partes.filter(function (x) { return x; }).join("-");
+    var links = document.querySelectorAll('a[href*="pay.hotmart.com"]');
+    for (var i = 0; i < links.length; i++) {
+      var u = new URL(links[i].href);
+      u.searchParams.set("sck", sck);
+      links[i].href = u.toString();
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
