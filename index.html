@@ -2142,5 +2142,17 @@ function pvCopy(btn, text) {
   } catch (e) {}
 })();
 </script>
+
+<!-- Pixel Meta: avisa quando alguém clica num botão de compra (InitiateCheckout) -->
+<script>
+document.addEventListener("click", function (e) {
+  try {
+    var a = e.target.closest && e.target.closest('a[href*="pay.hotmart.com"]');
+    if (a && typeof fbq === "function") {
+      fbq("track", "InitiateCheckout", { value: 67, currency: "BRL", content_name: "Não Reaja™" });
+    }
+  } catch (err) {}
+});
+</script>
 </body>
 </html>
